@@ -1,0 +1,112 @@
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff8fab, #ffb3c6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+}
+
+/* SOBRE */
+.sobre {
+    position: relative;
+    width: 340px;
+    height: 220px;
+    background: #ff4d6d;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+    animation: latido 2s infinite;
+    perspective: 1000px;
+}
+
+/* TEXTO */
+.frente {
+    position: absolute;
+    inset: 0;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 2;
+    text-align: center;
+}
+
+.frente p {
+    font-size: 22px;
+    margin: 0;
+}
+
+.frente span {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+/* TAPA */
+.tapa {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #ff758f;
+    clip-path: polygon(0 0, 100% 0, 50% 55%);
+    transform-origin: top;
+    transition: transform 1s ease;
+    z-index: 3;
+}
+
+/* ABIERTO */
+.sobre.abierto .tapa {
+    transform: rotateX(180deg);
+}
+
+/* CARTA */
+.carta {
+    display: none;
+    background: white;
+    width: 380px;
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    text-align: center;
+    animation: aparecer 1s ease;
+}
+
+.carta h1 {
+    color: #ff4d6d;
+}
+
+.carta h2 {
+    color: #666;
+}
+
+.carta p {
+    color: #444;
+    line-height: 1.7;
+}
+
+.firma {
+    margin-top: 25px;
+    color: #ff4d6d;
+}
+
+/* ANIMACIONES */
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes latido {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
